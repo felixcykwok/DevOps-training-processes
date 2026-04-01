@@ -3,9 +3,10 @@ from flask import Flask, request, jsonify, render_template
 app = Flask(__name__)
 
 def compute_score(points: int, multiplier: int) -> int:
-    if points < 0 or multiplier < 0:
-        raise ValueError("points and multiplier must be non-negative")
-    return points * multiplier
+    if points > 0 or multiplier > 0:
+        raise ValueError("points and multiplier must be negative numbers")
+    return points * multiplier^2
+    
 
 @app.get("/")
 def home():
